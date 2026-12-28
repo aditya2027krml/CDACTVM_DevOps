@@ -7,7 +7,22 @@ employees = [{
     "name": "Aditya",
     "city": "Hyderabad",
     "department": "Machine Learning"
-}]
+},
+{
+    "id" : 2,
+    "name": "Hareetima",
+    "city": "Kolkata",
+    "department": "Machine Learning"
+},
+
+{
+    "id" : 3,
+    "name": "Samvit",
+    "city": "Mangalore",
+    "department": "Machine Learning"
+}
+
+]
 
 @app.get("/")
 def home():
@@ -20,6 +35,14 @@ def home():
 @app.get("/employees")
 def get_employees():
     return employees, 200
+
+@app.get("/employees/<int:employee_id>")
+def get_employee(employee_id):
+    employee = next((emp for emp in employees if emp["id"] == employee_id), None)
+    if employee:
+        return employee, 200
+    else:
+        return {"error": "Employee not found"}, 404
 
 if __name__ == "__main__":
     app.run(debug=True)
